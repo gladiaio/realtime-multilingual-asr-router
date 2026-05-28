@@ -5,7 +5,7 @@ huggingface-hub>=0.26.0
 numpy
 onnxruntime
 pydantic-settings
-requests>=2.32.5
+requests>=2.33.0
 silero-vad
 sherpa-onnx==1.12.40
 sherpa-onnx-bin==1.12.40
