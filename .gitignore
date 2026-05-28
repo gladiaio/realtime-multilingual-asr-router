@@ -1,6 +1,5 @@
 # Private / local-only directories (underscore-prefixed)
 _*/
-!_space/
 
 # Tooling / IDE caches
 .cursor/
