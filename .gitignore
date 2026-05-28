@@ -1,0 +1,55 @@
+# Private / local-only directories (underscore-prefixed)
+_*/
+!_space/
+
+# Tooling / IDE caches
+.cursor/
+.ruff_cache/
+
+# ML Models (large files, download separately)
+/models/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# Compare UI secrets (env/base is committed)
+env/secrets
+env/local
+
+# Environment variables
+.env
+.env.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Distribution
+dist/
+build/
+*.egg-info/
+
+# macOS
+.DS_Store
+
+toremove.py
+bruno.wav
+_samples/

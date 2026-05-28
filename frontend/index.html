@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Realtime Multilingual ASR Router</title>
+    <script src="/static/app.js" defer></script>
+    <style>
+      body {
+        margin: 0;
+        padding: 1.5rem;
+        font-family: Arial, sans-serif;
+        background: #fff;
+        color: #000;
+      }
+      header {
+        margin-bottom: 1.5rem;
+      }
+      main {
+        max-width: 960px;
+        margin: 0 auto;
+      }
+      section {
+        margin-bottom: 2rem;
+      }
+      label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 0.25rem;
+      }
+      .field {
+        margin-bottom: 1rem;
+      }
+      fieldset {
+        border: 1px solid #ddd;
+        padding: 1rem;
+        margin-bottom: 1rem;
+      }
+      legend {
+        font-weight: 600;
+        padding: 0 0.5rem;
+      }
+      button {
+        padding: 0.5rem 0.75rem;
+      }
+      #transcription-output {
+        font-family: monospace;
+        white-space: pre-wrap;
+        background: #f7f7f7;
+        border: 1px solid #ddd;
+        padding: 1rem;
+        min-height: 8rem;
+      }
+      #error-message {
+        color: #b00020;
+        margin-top: 0.5rem;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Realtime Multilingual ASR Router</h1>
+    </header>
+    <main>
+      <section aria-labelledby="controls-heading">
+        <h2 id="controls-heading">Controls</h2>
+        <fieldset>
+          <legend>Configuration</legend>
+          <div class="field">
+            <label for="languages">Languages</label>
+            <input type="text" id="languages" value="en,fr,es">
+          </div>
+          <div class="field">
+            <label for="vad-duration">VAD Silence Duration (seconds)</label>
+            <input type="number" id="vad-duration" value="0.2" step="0.1" min="0.1">
+          </div>
+          <div class="field">
+            <label for="language-switch-threshold">Language Switch Confidence Threshold</label>
+            <input type="number" id="language-switch-threshold" value="0.95" step="0.05" min="0" max="1">
+          </div>
+        </fieldset>
+        <p id="chunk-size-info"></p>
+        <div class="field">
+          <button type="button" id="mic-button">Start Recording</button>
+        </div>
+        <div class="field">
+          <label for="file-upload">Upload Audio File</label>
+          <input type="file" id="file-upload" accept="audio/*">
+        </div>
+        <div class="field">
+          <button type="button" id="file-start-button" disabled>Start File Transcription</button>
+          <button type="button" id="file-stop-button" disabled>Stop File Transcription</button>
+        </div>
+      </section>
+      <section aria-labelledby="transcription-heading">
+        <h2 id="transcription-heading">Transcription Output</h2>
+        <!-- Terminal-style display: partials overwrite current line, finals append new lines
+             Format: <lang>: <text> (e.g., "en: Hello", "fr: Bonjour") -->
+        <pre id="transcription-output"></pre>
+        <p id="error-message" aria-live="polite" hidden></p>
+      </section>
+    </main>
+  </body>
+</html>
+

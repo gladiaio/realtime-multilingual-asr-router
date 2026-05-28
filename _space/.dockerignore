@@ -1,0 +1,19 @@
+# Keep Docker build context small; never ship git metadata into the daemon.
+.git
+.gitignore
+**/.git
+**/.git/**
+
+# Local tooling (not needed in the image)
+sync_app.sh
+DEPLOY.md
+
+# Python / editor noise (if present under app/)
+**/__pycache__
+**/*.py[cod]
+**/.pytest_cache
+**/.ruff_cache
+**/.venv
+**/.mypy_cache
+app/**/.env
+app/models/
