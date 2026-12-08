@@ -2,6 +2,8 @@
 
 Real-time multilingual ASR with code-switching orchestration. A lightweight, CPU-friendly coordinator routes between small monolingual Zipformer models (VAD + LID + rollback) instead of one large multilingual model.
 
+Write-up with the design, results and limits: [Real-time multilingual ASR: route between small models](https://bruno-hays.github.io/posts/realtime-multilingual-asr-router/).
+
 ## Installation
 
 ### Prerequisites
