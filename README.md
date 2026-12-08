@@ -14,8 +14,8 @@ Write-up with the design, results and limits: [Real-time multilingual ASR: route
 ### Setup
 
 ```bash
-git clone https://github.com/gladiaio/realtime_multilingual_asr_router.git
-cd realtime_multilingual_asr_router
+git clone https://github.com/gladiaio/realtime-multilingual-asr-router.git
+cd realtime-multilingual-asr-router
 
 uv sync
 
